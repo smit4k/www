@@ -1,7 +1,7 @@
 # The URL the site will be built for
 base_url = "https://smitp.cc"
-title = "Smit's Blog"
-description = "Writing about software development, tools, and projects."
+title = "Smit Patil"
+description = "Smit Patil is a university student in Michigan who builds software and writes about Rust, Neovim, developer tools, and personal projects."
 author = "Smit Patil"
 
 # Whether to automatically compile all Sass files in the sass directory
@@ -13,6 +13,11 @@ build_search_index = true
 # Generate an RSS feed at /rss.xml
 generate_feeds = true
 feed_filenames = ["rss.xml"]
+
+[extra.profiles]
+github = "https://github.com/smit4k/"
+tangled = "https://tangled.org/smitp.cc"
+bluesky = "https://bsky.app/profile/smitp.cc"
 
 [markdown.highlighting]
 extra_themes = ["syntax-themes/vscode-dark-modern.json"]

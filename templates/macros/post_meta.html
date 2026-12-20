@@ -1,5 +1,19 @@
 {% macro render(page) %}
 <p class="post-meta">
+    {% set author = config.author %}
+    {% if page.authors %}
+    {% set author = page.authors[0] %}
+    {% endif %}
+    {% if author %}
+    {% if author == config.author %}
+    <a href="{{ get_url(path='/', trailing_slash=true) }}">{{ author }}</a>
+    {% else %}
+    <span>{{ author }}</span>
+    {% endif %}
+    {% if page.reading_time or page.date %}
+    <span aria-hidden="true"> · </span>
+    {% endif %}
+    {% endif %}
     {% if page.reading_time %}
     <span>{{ page.reading_time }} min read</span>
     {% endif %}

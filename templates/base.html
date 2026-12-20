@@ -3,34 +3,50 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {% set social_title = "Smit's Homepage" %}
-        {% set social_description = config.description %}
+        {% set title = config.title ~ " | Writing and software projects" %}
+        {% set description = config.description %}
+        {% set home_url = get_url(path="/", trailing_slash=true) %}
         {% if page is defined %}
-        {% set social_title = page.title %}
-        {% set social_description = page.description | default(value=config.description, boolean=true) %}
-        {% elif section is defined %}
-        {% set social_title = section.title | default(value=social_title, boolean=true) %}
+            {% set title = page.title ~ " | " ~ config.title %}
+            {% if page.description %}
+                {% set description = page.description %}
+            {% endif %}
+        {% elif section is defined and section.title %}
+            {% set title = section.title ~ " | " ~ config.title %}
+            {% if section.description %}
+                {% set description = section.description %}
+            {% endif %}
         {% endif %}
-        <meta name="description" content="{{ social_description }}" />
-        <meta property="og:title" content="{{ social_title }}" />
+        {% if current_url is defined %}
+            <link rel="canonical" href="{{ current_url }}" />
+            {% include "partials/structured-data.html" %}
+        {% else %}
+            {% set title = "Page not found | " ~ config.title %}
+            {% set description = "This page could not be found. Visit the homepage or writing archive." %}
+            <meta name="robots" content="noindex" />
+        {% endif %}
+        <title>{% if current_url is defined and current_url == home_url %}Smit's Homepage{% else %}{{ title }}{% endif %}</title>
+        <meta name="description" content="{{ description }}" />
+        <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="{{ get_url(path='rss.xml') }}" />
+        <meta property="og:site_name" content="{{ config.title }}" />
+        <meta property="og:title" content="{{ title }}" />
         <meta property="og:type" content="{% if page is defined %}article{% else %}website{% endif %}" />
         {% if current_url is defined %}
         <meta property="og:url" content="{{ current_url }}" />
         {% else %}
         <meta property="og:url" content="{{ get_url(path='404.html') }}" />
         {% endif %}
-        <meta property="og:description" content="{{ social_description }}" />
+        <meta property="og:description" content="{{ description }}" />
         <meta property="og:image" content="{{ get_url(path='og.png') }}" />
         <meta property="og:image:alt" content="White abstract artwork and Smit's Homepage in white text on a black background." />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="{{ social_title }}" />
-        <meta name="twitter:description" content="{{ social_description }}" />
+        <meta name="twitter:title" content="{{ title }}" />
+        <meta name="twitter:description" content="{{ description }}" />
         <meta name="twitter:image" content="{{ get_url(path='og.png') }}" />
         <meta name="twitter:image:alt" content="White abstract artwork and Smit's Homepage in white text on a black background." />
-        <title>{{ social_title }}</title>
         {% if page is defined and page.date %}
         <meta property="article:published_time" content="{{ page.date | date(format='%Y-%m-%dT%H:%M:%SZ', timezone='UTC') }}" />
         {% endif %}

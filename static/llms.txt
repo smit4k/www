@@ -1,0 +1,27 @@
+# Smit Patil
+
+> Smit Patil is a university student in Michigan who builds software and writes about Rust, Neovim, developer tools, and personal projects.
+
+## Site
+
+- [Homepage](https://smitp.cc/): Smit's bio, current interests, and contact links.
+- [Writing archive](https://smitp.cc/writing/): The complete list of posts.
+- [RSS feed](https://smitp.cc/rss.xml): Follow new posts.
+
+## Selected writing
+
+- [Using Rust in Neovim Plugins](https://smitp.cc/writing/nvim-plugin-rust/): How snapshot.nvim and replay.nvim use Lua and Rust together.
+- [Why I Switched From Neovim to Zed](https://smitp.cc/writing/switching-to-zed/): Smit's experience with both editors and how Zed fits his workflow.
+- [Checking out Tangled](https://smitp.cc/writing/tangled-git-forge/): First impressions of a decentralized Git forge built on the AT Protocol.
+- [The Making of LQF](https://smitp.cc/writing/making-of-lqf/): The design of Smit's Lightweight Quick Format configuration language.
+
+## Projects
+
+- [snapshot.nvim](https://github.com/smit4k/snapshot.nvim): Capture Neovim buffers as PNG images.
+- [replay.nvim](https://github.com/smit4k/replay.nvim): Record Neovim sessions and export them as videos.
+
+## Profiles
+
+- [GitHub](https://github.com/smit4k/): Public code and projects.
+- [Tangled](https://tangled.org/smitp.cc): Public repositories and contributions.
+- [Bluesky](https://bsky.app/profile/smitp.cc): Smit's public social profile.
